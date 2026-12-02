@@ -1047,6 +1047,13 @@
   .side .foot .footwho{align-items:center}
   .side .foot .footwho>span:last-child{display:flex;flex-direction:column;min-width:0}
   .side .foot button{align-self:flex-start;margin:2px 0 0 50px}
+  /* user card v2: cleaner profile row + full-width Sign out button */
+  .side .foot{background:rgba(255,255,255,.06);border:0;border-radius:16px;padding:14px;gap:12px}
+  .side .foot .avatar-sm{width:40px;height:40px;box-shadow:0 0 0 2px rgba(255,255,255,.25)}
+  .side .foot .who-me{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .side .foot button{align-self:stretch;margin:0;height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.22);
+    background:rgba(255,255,255,.06);color:#fff;font-size:13px;font-weight:500;text-decoration:none;transition:background .15s}
+  .side .foot button:hover{background:rgba(255,255,255,.14)}
 
   /* laptop/desktop: table fits its card, no sideways scrollbar */
   @media (min-width:1024px){
@@ -1658,7 +1665,7 @@
 (function () {
   var API = "/api/admin/chats";
   var KEY = "dr-admin-key";
-  var PAGE = 25;
+  var PAGE = 6;
   var chats = [], leads = [], rows = [], page = 0, filter = "all", query = "", view = "chats";
   var LIVE = "/api/admin/live", AGENT_KEY = "dr-agent-name", SUMMARY = "/api/admin/summary";
   var month = "", allChats = [], allLeads = [], sumFor = null;
