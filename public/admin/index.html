@@ -1040,6 +1040,26 @@
   .dtable .viewchat{height:40px;padding:0 16px;border-radius:999px;border:2px solid #E6E8F2;font-size:14px;font-weight:500;color:#191B23;background:#fff}
   .tcard .pager{padding:14px 28px;font-size:14px;color:#5B6275;border-top:1px solid #EEF0F7}
 
+  /* user card: compact, Sign out lined up under the name */
+  .side .foot{display:flex;flex-direction:column;gap:2px}
+  .side .foot>span{display:block}
+  .side .foot br{display:none}
+  .side .foot .footwho{align-items:center}
+  .side .foot .footwho>span:last-child{display:flex;flex-direction:column;min-width:0}
+  .side .foot button{align-self:flex-start;margin:2px 0 0 50px}
+
+  /* laptop/desktop: table fits its card, no sideways scrollbar */
+  @media (min-width:1024px){
+    table.dtable{min-width:0}
+    .dtable thead th,.dtable tbody td{padding-left:10px;padding-right:10px}
+    .dtable thead th:first-child,.dtable tbody td:first-child{padding-left:24px}
+    .dtable thead th:last-child,.dtable tbody td:last-child{padding-right:24px}
+    .dtable td:has(> .preview),.dtable td:has(> .needs){width:28%;max-width:0}
+    .dtable .preview,.dtable .needs{max-width:100%}
+    .ta{white-space:normal;max-width:180px}
+    .tstat{max-width:170px}
+  }
+
   /* other admin pages: same base look */
   .card{border-color:#E6E8F2}
   .sechead h2,.calhead h2{letter-spacing:0;color:#191B23}
