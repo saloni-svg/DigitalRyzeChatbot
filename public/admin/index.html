@@ -2130,7 +2130,7 @@
   function renderHead() {
     $("thead").innerHTML = view === "chats"
       ? "<tr><th>Score</th><th>Visitor</th><th>First message</th><th>Intent</th><th>Next action / Status</th><th>Last activity</th><th aria-label='Actions'></th></tr>"
-      : "<tr><th>Lead</th><th>Phone</th><th>Needs</th><th>Intent</th><th>Score &amp; next action</th><th>Captured</th><th aria-label='Actions'></th></tr>";
+      : "<tr><th>Score</th><th>Lead</th><th>Phone</th><th>Needs</th><th>Intent</th><th>Next action</th><th>Captured</th><th aria-label='Actions'></th></tr>";
   }
   function renderSkeleton() {
     renderHead();
@@ -2220,12 +2220,13 @@
   function leadRow(l) {
     var name = leadLabel(l);
     return "<tr data-chat='" + esc(l._view || l.session_id) + "' tabindex='0'>" +
+      "<td>" + (l._chat ? tScoreNum(l._chat) : "") + "</td>" +
       "<td>" + tWho(name, l.email || "No email given", true) + "</td>" +
       "<td><span class='phone'>" + esc(l.phone || "") + "</span></td>" +
       "<td>" + ((l.requirement || l.service) ? "<div class='needs' title='" + esc(l.requirement || l.service) + "'>" + esc(l.requirement || l.service) + "</div>"
         : "<span class='tnone'>No need mentioned</span>") + "</td>" +
       "<td>" + (l._chat ? tIntent(l._chat) : "") + "</td>" +
-      "<td>" + (l._chat ? tScore(l._chat) : "") + "</td>" +
+      "<td>" + (l._chat ? "<div class='tnext'>" + tNext(l._chat) + "</div>" : "") + "</td>" +
       "<td>" + tWhen(l.created_at) + "</td>" +
       "<td><div class='tact'>" + tSummaryBtn(l._view || l.session_id) + "<button class='viewchat' type='button'>View chat</button></div></td></tr>";
   }
@@ -2236,7 +2237,7 @@
     var noun = view === "chats" ? "conversations" : "leads";
     if (!slice.length) {
       var hasAny = view === "chats" ? chats.length : leads.length;
-      $("rows").innerHTML = "<tr><td colspan='7'><div class='empty'><b>" +
+      $("rows").innerHTML = "<tr><td colspan='8'><div class='empty'><b>" +
         (hasAny ? "Nothing matches" : (view === "chats" ? "No conversations yet" : "No leads yet")) + "</b>" +
         (hasAny ? "Try a different search or filter." : (view === "chats" ? "Chats will appear here once visitors use the website assistant." : "Leads appear here when visitors share their contact details.")) +
         "</div></td></tr>";
