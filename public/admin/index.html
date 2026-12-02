@@ -1101,6 +1101,19 @@
   /* Settings now lives in the main menu; the user card stays pinned to the bottom */
   .side .foot{margin-top:auto}
 
+  /* chats table: Score first, Next action / Status combined */
+  .tsn{display:flex;flex-direction:column;white-space:nowrap}
+  .tsn b{font-size:20px;line-height:24px;font-weight:600}
+  .tsn .tier{font-size:12px;line-height:16px;font-weight:500;text-transform:capitalize}
+  .tsn.t-hot b,.tsn.t-hot .tier{color:#C2410C}
+  .tsn.t-warm b,.tsn.t-warm .tier{color:#B4440E}
+  .tsn.t-mild b,.tsn.t-mild .tier{color:#A86400}
+  .tsn.t-cold b,.tsn.t-cold .tier{color:#3450C7}
+  .tsn.t-none b{color:#5B6275}
+  .tnext .ta{margin-top:0}
+  .tnext .ta::before{display:none}
+  .tnext:not(:empty) + .tstat{margin-top:8px}
+
   /* other admin pages: same base look */
   .card{border-color:#E6E8F2}
   .sechead h2,.calhead h2{letter-spacing:0;color:#191B23}
@@ -2103,7 +2116,7 @@
 
   function renderHead() {
     $("thead").innerHTML = view === "chats"
-      ? "<tr><th>Visitor</th><th>First message</th><th>Intent</th><th>Score &amp; next action</th><th>Status</th><th>Last activity</th><th aria-label='Actions'></th></tr>"
+      ? "<tr><th>Score</th><th>Visitor</th><th>First message</th><th>Intent</th><th>Next action / Status</th><th>Last activity</th><th aria-label='Actions'></th></tr>"
       : "<tr><th>Lead</th><th>Phone</th><th>Needs</th><th>Intent</th><th>Score &amp; next action</th><th>Captured</th><th aria-label='Actions'></th></tr>";
   }
   function renderSkeleton() {
@@ -2142,6 +2155,21 @@
     if (c._ml) html += "<span class='tml' title='Predicted chance of becoming a client (ML model)'>" + Math.round(c._ml.p * 100) + "% win chance</span>";
     return html;
   }
+  // Chats table: score on its own (first column), next action + win chance shown with the status tags.
+  function tScoreNum(c) {
+    var sc = c._score;
+    if (!sc) return "<div class='tsn t-none' title='Not analysed yet'><b>..</b></div>";
+    return "<div class='tsn t-" + sc.tier + "' title='" + esc(sc.reason) + "'><b>" + sc.score + "</b><span class='tier'>" + esc(sc.tier) + "</span></div>";
+  }
+  function tNext(c) {
+    var x = c._action, html = "";
+    if (x) {
+      if (c._done && x.urgent) html += "<span class='ta done'>\u2713 Done</span>";
+      else html += "<span class='ta " + (x.urgent ? "urgent" : "calm") + "' title='" + esc(x.reason || "") + "'>" + esc(x.label) + "</span>";
+    }
+    if (c._ml) html += "<span class='tml' title='Predicted chance of becoming a client (ML model)'>" + Math.round(c._ml.p * 100) + "% win chance</span>";
+    return html;
+  }
   function tWhen(iso) {
     return "<div class='tw' title='" + esc(full(iso)) + "'>" + esc(rel(iso)) +
       "<small>" + esc(new Date(iso).toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" })) + "</small></div>";
@@ -2168,11 +2196,11 @@
       : "<span class='badge browse'><i></i>Browsing</span>") + partTag + ownerTags(c);
     var cls = c.handoff_status === "accepted" ? " class='is-live'" : c.handoff_status === "requested" ? " class='is-waiting'" : "";
     return "<tr data-chat='" + esc(c.session_id) + "' tabindex='0'" + cls + ">" +
+      "<td>" + tScoreNum(c) + "</td>" +
       "<td>" + tWho(name, sub, !!first) + "</td>" +
       "<td><div class='preview' title='" + esc(firstUserMsg(c)) + "'>" + esc(firstUserMsg(c)) + "</div></td>" +
       "<td>" + tIntent(c) + "</td>" +
-      "<td>" + tScore(c) + "</td>" +
-      "<td><div class='tstat'>" + status + "</div></td>" +
+      "<td><div class='tnext'>" + tNext(c) + "</div><div class='tstat'>" + status + "</div></td>" +
       "<td>" + tWhen(c.updated_at) + "</td>" +
       "<td><div class='tact'>" + tSummaryBtn(c.session_id) + "<span class='chev'>" + CHEV + "</span></div></td></tr>";
   }
