@@ -1090,6 +1090,14 @@
   }
   .tb-filters .fsel{padding-left:14px}
 
+  /* sidebar: flat and quiet (no gradient, no glow) */
+  .side,.side-panel{background:#1B2060 !important}
+  .nav a.active{position:relative;background:rgba(255,255,255,.10);box-shadow:none;color:#fff;font-weight:600}
+  .nav a.active::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:#8EA2FF}
+  .nav a.active svg{color:#fff}
+  .nav a.active .count{background:rgba(255,255,255,.18);color:#fff}
+  .nav a:hover:not(.active){background:rgba(255,255,255,.06)}
+
   /* other admin pages: same base look */
   .card{border-color:#E6E8F2}
   .sechead h2,.calhead h2{letter-spacing:0;color:#191B23}
