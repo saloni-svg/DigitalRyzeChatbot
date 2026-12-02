@@ -1098,8 +1098,11 @@
   .nav a.active .count{background:rgba(255,255,255,.18);color:#fff}
   .nav a:hover:not(.active){background:rgba(255,255,255,.06)}
 
-  /* Settings now lives in the main menu; the user card stays pinned to the bottom */
-  .side .foot{margin-top:auto}
+  /* Settings back at the bottom (above the user card), plain item, no divider */
+  .navbottom{border-top:0;padding-top:0}
+  .side .foot{margin-top:0}
+  /* Leads captured: same dark text as the other cards */
+  .stats .stat:nth-child(2) .k,.stats .stat:nth-child(2) .v,.stat.hl .v{color:#191B23}
 
   /* chats table: Score first, Next action / Status combined */
   .tsn{display:flex;flex-direction:column;white-space:nowrap;background:none !important;padding:0;border-radius:0}
@@ -1279,6 +1282,8 @@
         Team <span class="count hidden" id="nTeam">0</span>
       </a>
 
+    </nav>
+    <nav class="nav navbottom">
       <a href="#" data-view="settings">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>
         Settings
