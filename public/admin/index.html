@@ -1117,6 +1117,14 @@
   .tnext .ta::before{display:none}
   .tnext:not(:empty) + .tstat{margin-top:8px}
 
+  /* Leads page (no tabs): search + filters share one row */
+  .tcard .toolbar:has(.seg.hidden){display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:16px 24px}
+  .tcard .toolbar:has(.seg.hidden) .tb-tabs,
+  .tcard .toolbar:has(.seg.hidden) .tb-filters{display:contents}
+  .tcard .toolbar:has(.seg.hidden) .search{order:-1;flex:1 1 240px;max-width:none;min-width:200px;margin:0;padding:0}
+  .tcard .toolbar:has(.seg.hidden) .search .input{height:40px}
+  .tcard .toolbar:has(.seg.hidden) .fsel{width:150px}
+
   /* other admin pages: same base look */
   .card{border-color:#E6E8F2}
   .sechead h2,.calhead h2{letter-spacing:0;color:#191B23}
